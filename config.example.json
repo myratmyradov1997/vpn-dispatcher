@@ -10,5 +10,21 @@
     "log": "/Users/me/automation/logs/health.log",
     "problems": "/Users/me/automation/logs/health-last-problem.txt",
     "checker": "/Users/me/automation/server_health.py"
-  }
+  },
+  "switches": [
+    {
+      "title": "Режим",
+      "file": "~/Library/Application Support/Example/mode",
+      "options": [
+        {"value": "day", "title": "дневной", "icon": "☀️"},
+        {"value": "night", "title": "ночной", "icon": "🌙"}
+      ],
+      "places": [{"title": "этот Mac"}, {"title": "другой Mac", "ssh": "other-mac"}],
+      "service": "Программа",
+      "port": 8080
+    }
+  ],
+  "actions": [
+    { "title": "Перезапустить мою службу", "command": ["/bin/zsh", "~/scripts/restart.sh"] }
+  ]
 }

@@ -13,6 +13,8 @@ swiftc -target arm64-apple-macos14.0 main.swift -o VPNDispatcher -framework AppK
 APP="$HOME/Applications/VPNDispatcher.app"
 mkdir -p "$APP/Contents/MacOS"
 cp Info.plist "$APP/Contents/Info.plist"
+# поверх старого файла копировать нельзя: macOS помнит прежнюю подпись и убивает запуск
+rm -f "$APP/Contents/MacOS/VPNDispatcher"
 cp VPNDispatcher "$APP/Contents/MacOS/VPNDispatcher"
 codesign --force --sign - "$APP"
 
